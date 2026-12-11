@@ -1,6 +1,6 @@
 // 離線快取：第一次打開後，會場網路不好也能查座位
 // 之後更新名單時，把下面的版本號 +1，大家手機才會抓到新版
-const CACHE = 'seat-v1';
+const CACHE = 'seat-v8';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
