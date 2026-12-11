@@ -114,12 +114,13 @@ h1 small{display:block;font-size:16px;color:var(--soft);font-weight:400;margin-t
 
 <style>
 h2{font-size:24px;margin:0 0 10px}
+.zh{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:400;color:var(--soft);margin:22px 0 10px}.zh span{background:var(--red);color:#fff;border-radius:12px;padding:2px 14px;font-size:20px;font-weight:700}
 .all{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .all button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 12px;text-align:start;cursor:pointer;min-height:48px}
 .all b{display:block;font-size:18px}.all em{font-style:normal;font-size:14px;font-weight:400;color:var(--soft);margin-left:4px;white-space:nowrap}.all span{font-size:14px;color:var(--soft)}
 </style>
 <h2 id="lt">全部名單</h2>
-<div class="all" id="all"></div>
+<div id="all"></div>
 </div>
 
 <script>
@@ -215,7 +216,8 @@ document.getElementById('clr').onclick=()=>{clearSel();q.focus()};
 const all=document.getElementById('all');
 const ord=c=>{const s=byC[c];return'BCD'.indexOf(s.z)*1e4+s.row*100+s.col};
 document.getElementById('lt').textContent=`全部名單（${ppl.length} 人）`;
-all.innerHTML=[...ppl].sort((a,b)=>ord(a.c)-ord(b.c)).map(p=>`<button data-c="${esc(p.c)}">${av(p.n,'mini')}<div><b>${esc(p.n)} <em>${esc(p.t)}</em></b><span>${esc(p.c)}・${esc(p.d)}</span></div></button>`).join('');
+const card=p=>`<button data-c="${esc(p.c)}">${av(p.n,'mini')}<div><b>${esc(p.n)} <em>${esc(p.t)}</em></b><span>${esc(p.c)}・${esc(p.d)}</span></div></button>`;
+all.innerHTML=['B','C','D'].map(z=>{const g=[...ppl].filter(p=>p.c[0]===z).sort((a,b)=>ord(a.c)-ord(b.c));return g.length?`<h3 class="zh"><span>${z} 區</span>${g.length} 人</h3><div class="all">${g.map(card).join('')}</div>`:''}).join('');
 all.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(b.dataset.c,false);scrollTo({top:0,behavior:'smooth'})}});
 
 draw(null);
